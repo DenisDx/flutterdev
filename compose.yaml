@@ -71,6 +71,7 @@ services:
       - SETGID
       - SETUID
       - SYS_CHROOT
+      - AUDIT_WRITE
     security_opt:
       - no-new-privileges:true
     shm_size: "2g"
