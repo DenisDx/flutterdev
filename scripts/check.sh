@@ -115,8 +115,15 @@ check_version_cmd javac javac -version
 check_version_cmd jq jq --version
 check_version_cmd ripgrep rg --version
 check_version_cmd mc mc --version
+check_version_cmd tmux tmux -V
 check_version_cmd ssh ssh -V
 check_version_cmd sshd /usr/sbin/sshd -V
+
+if locale -a 2>/dev/null | grep -qix 'en_US.utf8'; then
+    ok "locale: en_US.UTF-8"
+else
+    fail "locale: en_US.UTF-8 is missing"
+fi
 
 if command -v fd-info >/dev/null 2>&1; then
     ok "fd-info: available"

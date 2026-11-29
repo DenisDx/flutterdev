@@ -189,7 +189,7 @@ PermitUserEnvironment no
 ClientAliveInterval 60
 ClientAliveCountMax 3
 AcceptEnv LANG LC_*
-SetEnv PATH=/opt/flutter/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/usr/local/bin:/usr/bin:/bin JAVA_HOME=${JAVA_HOME} ANDROID_HOME=${ANDROID_HOME} ANDROID_SDK_ROOT=${ANDROID_HOME} ANDROID_API_LEVEL=${ANDROID_API_LEVEL} ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS} ANDROID_AVD_NAME=${AVD_NAME} ANDROID_SYSTEM_IMAGE=${SYSTEM_IMAGE} FLUTTER_SUPPRESS_ANALYTICS=true
+SetEnv LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 PATH=/opt/flutter/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/usr/local/bin:/usr/bin:/bin JAVA_HOME=${JAVA_HOME} ANDROID_HOME=${ANDROID_HOME} ANDROID_SDK_ROOT=${ANDROID_HOME} ANDROID_API_LEVEL=${ANDROID_API_LEVEL} ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS} ANDROID_AVD_NAME=${AVD_NAME} ANDROID_SYSTEM_IMAGE=${SYSTEM_IMAGE} FLUTTER_SUPPRESS_ANALYTICS=true
 Subsystem sftp internal-sftp
 EOF
 chmod 0644 "${RUN_DIR}/sshd_config"

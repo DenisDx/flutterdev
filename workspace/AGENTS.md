@@ -111,6 +111,18 @@ Large emulator screenshots are slow for local vision models. Prefer
 `uiautomator` for exact coordinates and take screenshots only when visual
 inspection is needed.
 
+## Persistent terminal sessions
+
+`tmux` is installed for long-running SSH sessions:
+
+```bash
+tmux new -s work
+tmux ls
+tmux attach -t work
+```
+
+SSH sessions force `LANG`/`LC_ALL=en_US.UTF-8`; use `TERM=xterm-256color` for `mc` box drawing.
+
 ## MCP servers
 
 - `dart`: local stdio server, command `dart mcp-server`.

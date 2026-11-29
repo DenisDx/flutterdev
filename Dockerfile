@@ -238,6 +238,17 @@ RUN printf '%s\n' \
         > /etc/profile.d/flutterdev.sh; \
     chmod 0644 /etc/profile.d/flutterdev.sh
 
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        locales \
+        ncurses-term \
+        tmux; \
+    locale-gen en_US.UTF-8; \
+    printf '%s\n' 'LANG=en_US.UTF-8' 'LC_ALL=en_US.UTF-8' > /etc/default/locale; \
+    printf '%s\n' 'export LANG=en_US.UTF-8' 'export LC_ALL=en_US.UTF-8' > /etc/profile.d/99-flutterdev-locale.sh; \
+    rm -rf /var/lib/apt/lists/*
+
 COPY scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY scripts/check.sh /usr/local/bin/check.sh
 COPY scripts/fd-info.sh /usr/local/bin/fd-info
