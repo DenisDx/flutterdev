@@ -189,10 +189,10 @@ PermitUserEnvironment no
 ClientAliveInterval 60
 ClientAliveCountMax 3
 AcceptEnv LANG LC_*
-SetEnv LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 PATH=/opt/flutter/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/usr/local/bin:/usr/bin:/bin JAVA_HOME=${JAVA_HOME} ANDROID_HOME=${ANDROID_HOME} ANDROID_SDK_ROOT=${ANDROID_HOME} ANDROID_API_LEVEL=${ANDROID_API_LEVEL} ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS} ANDROID_AVD_NAME=${AVD_NAME} ANDROID_SYSTEM_IMAGE=${SYSTEM_IMAGE} FLUTTER_SUPPRESS_ANALYTICS=true
+SetEnv LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 PATH=/opt/flutter/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/usr/local/bin:/usr/bin:/bin JAVA_HOME=${JAVA_HOME} ANDROID_HOME=${ANDROID_HOME} ANDROID_SDK_ROOT=${ANDROID_HOME} ANDROID_API_LEVEL=${ANDROID_API_LEVEL} ANDROID_BUILD_TOOLS=${ANDROID_BUILD_TOOLS} ANDROID_AVD_NAME=${AVD_NAME} ANDROID_SYSTEM_IMAGE=${SYSTEM_IMAGE} FLUTTER_SUPPRESS_ANALYTICS=true LOCAL_LLM_BASE_URL=${LOCAL_LLM_BASE_URL} LOCAL_LLM_MODEL=${LOCAL_LLM_MODEL} PLAYWRIGHT_MCP_URL=${PLAYWRIGHT_MCP_URL} SEARXNG_MCP_URL=${SEARXNG_MCP_URL} OPENCODE_GO_BASE_URL=${OPENCODE_GO_BASE_URL} OPENCODE_GO_API_KEY=${OPENCODE_GO_API_KEY}
 Subsystem sftp internal-sftp
 EOF
-chmod 0644 "${RUN_DIR}/sshd_config"
+chmod 0600 "${RUN_DIR}/sshd_config"
 
 if [ "${SSH_ENABLED}" = "true" ]; then
     log "starting sshd on port ${SSH_CONTAINER_PORT}"

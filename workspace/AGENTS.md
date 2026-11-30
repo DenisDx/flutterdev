@@ -121,7 +121,8 @@ tmux ls
 tmux attach -t work
 ```
 
-SSH sessions force `LANG`/`LC_ALL=en_US.UTF-8`; use `TERM=xterm-256color` for `mc` box drawing.
+SSH sessions force `LANG`/`LC_ALL=en_US.UTF-8` and receive OpenCode/MCP
+environment variables via sshd `SetEnv`; use `TERM=xterm-256color` for `mc`.
 
 ## MCP servers
 
